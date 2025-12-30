@@ -19,6 +19,7 @@ def displayPhonebook():  #Numbers should be displayed in ascension
     
 def phonebook():
     contacts={}
+    sorted_contacts={}
     main_ls=[]
     with open('contacts.txt', 'r') as file:
         for line in file:
@@ -26,10 +27,16 @@ def phonebook():
             main_ls.append(line.split(",") )
         
         for row in main_ls:
-            #for cols in row:
-                # contacts[main_ls[0] + " " + main_ls[1]]=main_ls[2]
                 contacts[row[0] + " " + row[1]]= row[2]
-        print(contacts)
-
+        # print(contacts)
+    
+    sorted_keys=sorted(contacts.keys())
+    for i in contacts.keys():
+        for j in sorted_keys:
+            if j==i:
+                sorted_val=contacts.get()
+                sorted_contacts[j]=sorted_val
+                   
+    print(sorted_contacts)
 
 print(phonebook())
