@@ -30,13 +30,18 @@ def phonebook():
                 contacts[row[0] + " " + row[1]]= row[2]
         # print(contacts)
     
-    sorted_keys=sorted(contacts.keys())
-    for i in contacts.keys():
-        for j in sorted_keys:
-            if j==i:
-                sorted_val=contacts.get()
-                sorted_contacts[j]=sorted_val
-                   
+    sorted_keys=sorted(contacts.keys())     
+    for i in sorted_keys:
+        for j in contacts:
+             if j==i:
+                 sorted_val=contacts.get(i)
+                 sorted_contacts[j]=sorted_val   #Sorted contacts which we will use for fromattting
+                 pass
+    
+    print(f"Name Surname            Number")
+    for person in sorted_contacts:
+        print(person  + sorted_contacts.get(person))
+             
     print(sorted_contacts)
 
 print(phonebook())
